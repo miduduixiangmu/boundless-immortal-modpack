@@ -1,10 +1,123 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>测试页面</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>无尽不朽模组包</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #161412;
+            color: #e9e2d8;
+            font-family: "Microsoft Yahei", SimSun, sans-serif;
+            line-height: 1.7;
+            padding: 30px 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            color: #e6c890;
+            margin-bottom: 32px;
+        }
+        /* 琥珀色警告卡片 + 呼吸光晕动画 */
+        .warn-card {
+            position: relative;
+            background: #382b1c;
+            border: 1px solid #d49a46;
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 40px;
+        }
+        .warn-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            box-shadow: 0 0 14px #d4883070;
+            animation: breathe 3.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes breathe {
+            0%,100% {opacity:0.4;}
+            50% {opacity:0.85;}
+        }
+        .warn-title {
+            font-size: 20px;
+            color: #ffc464;
+            margin-bottom: 12px;
+        }
+        .config-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+            gap:12px;
+            margin-top:16px;
+        }
+        .config-item {
+            background:#2c2216;
+            padding:10px;
+            text-align:center;
+            border-radius:8px;
+            color:#f0c987;
+        }
+        .section-title{
+            font-size:24px;
+            color:#e6c890;
+            margin:36px 0 16px;
+        }
+        .install-tip{
+            background:#272017;
+            border-left:4px solid #d49a46;
+            padding:14px 18px;
+            margin-top:18px;
+        }
+        .download-area{
+            background:#201b16;
+            border-radius:10px;
+            padding:24px;
+        }
+        a{
+            color:#ffc464;
+        }
+    </style>
 </head>
 <body>
-<h1>✅网站部署测试成功！</h1>
+    <h1>无尽不朽模组包</h1>
+
+    <!-- 下载区主警告卡片【页面最醒目位置】 -->
+    <div class="warn-card">
+        <div class="warn-title">⚠️ 性能重要警告</div>
+        <p>本模组整合内容体量较大，<strong>低配电脑运行大概率出现卡顿、帧率不稳定情况</strong>，下载前请确认自身设备配置。</p>
+        <div class="config-row">
+            <div class="config-item">推荐内存：4GB 及以上</div>
+            <div class="config-item">推荐CPU：四核处理器</div>
+            <div class="config-item">配备独立显卡体验更佳</div>
+        </div>
+    </div>
+
+    <div class="download-area">
+        <h2 class="section-title">模组下载</h2>
+        <p>此处放置下载链接与分流地址</p>
+        <br>
+        <a href="#">前往下载</a>
+    </div>
+
+    <div>
+        <h2 class="section-title">安装教程</h2>
+        <p>1. 准备对应版本游戏客户端<br>
+        2. 将模组文件放入启动器mod文件夹<br>
+        3. 调整分配内存后启动游戏</p>
+
+        <!-- 教程底部精简提示 -->
+        <div class="install-tip">
+            💡 性能小贴士：启动游戏前，请在启动器中合理设置分配内存，内存不足会造成严重卡顿。
+        </div>
+    </div>
+
 </body>
 </html>
