@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>无尽不朽模组包</title>
+    <title>大爱仙尊模组包</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,7 @@
         body {
             background: #161412;
             color: #e9e2d8;
-            font-family: "Microsoft Yahei", SimSun, sans-serif;
+            font-family: "Microsoft Yahei", SimSun, serif;
             line-height: 1.7;
             padding: 30px 16px;
             max-width: 1100px;
@@ -21,11 +21,12 @@
         }
         h1 {
             text-align: center;
-            font-size: 34px;
+            font-size: 36px;
             color: #e6c890;
             margin-bottom: 32px;
+            letter-spacing: 4px;
         }
-        /* 琥珀色警告卡片 + 呼吸光晕动画 */
+        /* 琥珀警告卡片，修复光晕遮挡点击 */
         .warn-card {
             position: relative;
             background: #382b1c;
@@ -81,43 +82,76 @@
             border-radius:10px;
             padding:24px;
         }
+        .download-btn{
+            display: inline-block;
+            margin-top:12px;
+            margin-right:14px;
+            padding:10px 28px;
+            background:#b47c30;
+            color:#fff;
+            text-decoration:none;
+            border-radius:6px;
+            cursor: pointer;
+        }
+        .download-btn:hover{
+            background:#d49a46;
+        }
         a{
             color:#ffc464;
+        }
+        /* 底部版权页脚 */
+        footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px dashed #705c40;
+            text-align: center;
+            font-size: 15px;
+            color: #b8a892;
+        }
+        .copyright-line {
+            margin: 8px 0;
         }
     </style>
 </head>
 <body>
-    <h1>无尽不朽模组包</h1>
+    <h1>大爱仙尊｜无尽不朽模组包</h1>
 
-    <!-- 下载区主警告卡片【页面最醒目位置】 -->
+    <!-- 醒目性能警告 -->
     <div class="warn-card">
         <div class="warn-title">⚠️ 性能重要警告</div>
-        <p>本模组整合内容体量较大，<strong>低配电脑运行大概率出现卡顿、帧率不稳定情况</strong>，下载前请确认自身设备配置。</p>
+        <p>本模组整合体量庞大，<strong>低配电脑运行极易卡顿、帧率持续偏低</strong>，请确认设备配置后再下载。</p>
         <div class="config-row">
             <div class="config-item">推荐内存：4GB 及以上</div>
             <div class="config-item">推荐CPU：四核处理器</div>
-            <div class="config-item">配备独立显卡体验更佳</div>
+            <div class="config-item">配备独立显卡游玩体验更佳</div>
         </div>
     </div>
 
     <div class="download-area">
         <h2 class="section-title">模组下载</h2>
-        <p>此处放置下载链接与分流地址</p>
-        <br>
-        <a href="#">前往下载</a>
+        <p>大爱仙尊·无尽不朽整合包官方文件下载渠道</p>
+        <a href="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E8%81%94%E7%BD%91/default.mrpack" target="_blank" class="download-btn">联网版下载（mrpack）</a>
+        <a href="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E7%A6%BB%E7%BA%BF/default.zip" target="_blank" class="download-btn">离线版下载（zip）</a>
     </div>
 
     <div>
         <h2 class="section-title">安装教程</h2>
         <p>1. 准备对应版本游戏客户端<br>
         2. 将模组文件放入启动器mod文件夹<br>
-        3. 调整分配内存后启动游戏</p>
+        3. 调整内存分配后启动游戏</p>
 
-        <!-- 教程底部精简提示 -->
         <div class="install-tip">
             💡 性能小贴士：启动游戏前，请在启动器中合理设置分配内存，内存不足会造成严重卡顿。
         </div>
     </div>
+
+    <!-- 底部完整作者标注 -->
+    <footer>
+        <p class="copyright-line">整合包原作者：脑叶公司白夜尸山</p>
+        <p class="copyright-line">原作者B站主页：<a href="https://space.bilibili.com/3546621163866867?spm_id_from=333.1387.fans.user_card.click" target="_blank">https://space.bilibili.com/3546621163866867</a></p>
+        <p class="copyright-line">转载发布：密度对项目</p>
+        <p class="copyright-line">转载者B站主页：<a href="https://space.bilibili.com/1900179300?spm_id_from=333.1007.0.0" target="_blank">https://space.bilibili.com/1900179300</a></p>
+    </footer>
 
 </body>
 </html>
