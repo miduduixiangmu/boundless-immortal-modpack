@@ -3,56 +3,79 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>大爱仙尊模组包</title>
+    <title>大爱仙尊 - 无尽不朽模组包</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        html{
+            scroll-behavior: smooth;
+        }
         body {
-            background: #161412;
+            background: #0c0a08 url("bg.jpg") center top no-repeat fixed;
+            background-size: cover;
+            background-blend-mode: overlay;
             color: #e9e2d8;
-            font-family: "Microsoft Yahei", SimSun, serif;
+            font-family: "Noto Serif SC", "Microsoft Yahei", SimSun, serif;
             line-height: 1.7;
             padding: 30px 16px;
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
+            opacity:0;
+            animation: pageFadeIn 0.8s ease forwards;
         }
+
+        @keyframes pageFadeIn {
+            from {opacity:0;}
+            to {opacity:1;}
+        }
+        @keyframes blockFade {
+            from {opacity:0;transform: translateY(14px);}
+            to {opacity:1;transform: translateY(0);}
+        }
+        .container-box{
+            background-color: rgba(22,18,14,0.86);
+            border:1px solid #594730;
+            border-radius:14px;
+            padding:26px;
+            margin-bottom:32px;
+            opacity:0;
+            animation:blockFade 0.6s ease forwards;
+        }
+        .container-box:nth-child(3){animation-delay:0.1s;}
+        .container-box:nth-child(4){animation-delay:0.2s;}
+        .container-box:nth-child(5){animation-delay:0.3s;}
+        .container-box:nth-child(6){animation-delay:0.4s;}
+        .container-box:nth-child(7){animation-delay:0.5s;}
+        .container-box:nth-child(8){animation-delay:0.6s;}
+        .container-box:nth-child(9){animation-delay:0.7s;}
+
         h1 {
             text-align: center;
-            font-size: 36px;
+            font-size: 40px;
             color: #e6c890;
             margin-bottom: 32px;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
+            font-weight:700;
         }
-        /* 琥珀警告卡片，修复光晕遮挡点击 */
-        .warn-card {
-            position: relative;
-            background: #382b1c;
-            border: 1px solid #d49a46;
-            border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 40px;
+        h2{
+            font-size:26px;
+            color:#e6c890;
+            margin-bottom:18px;
+            border-left:4px solid #d49a46;
+            padding-left:12px;
         }
-        .warn-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 12px;
-            box-shadow: 0 0 14px #d4883070;
-            animation: breathe 3.2s ease-in-out infinite;
-            pointer-events: none;
+        h3{
+            color:#ffcc88;
+            margin:16px 0 8px;
+            font-size:18px;
         }
-        @keyframes breathe {
-            0%,100% {opacity:0.4;}
-            50% {opacity:0.85;}
-        }
-        .warn-title {
-            font-size: 20px;
-            color: #ffc464;
-            margin-bottom: 12px;
-        }
+
         .config-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
@@ -66,22 +89,22 @@
             border-radius:8px;
             color:#f0c987;
         }
-        .section-title{
-            font-size:24px;
-            color:#e6c890;
-            margin:36px 0 16px;
-        }
-        .install-tip{
-            background:#272017;
-            border-left:4px solid #d49a46;
-            padding:14px 18px;
-            margin-top:18px;
-        }
-        .download-area{
-            background:#201b16;
+
+        .download-box-main{
+            background:rgba(156,114,45,0.18);
+            border:1px solid #d49a46;
             border-radius:10px;
-            padding:24px;
+            padding:18px;
+            margin:14px 0 24px;
         }
+        .download-box-backup{
+            background:rgba(60,60,60,0.25);
+            border:1px dashed #666;
+            border-radius:10px;
+            padding:14px;
+            margin-top:10px;
+        }
+
         .download-btn{
             display: inline-block;
             margin-top:12px;
@@ -92,14 +115,114 @@
             text-decoration:none;
             border-radius:6px;
             cursor: pointer;
+            border:none;
+            font-family: inherit;
+            font-size:16px;
         }
         .download-btn:hover{
             background:#d49a46;
         }
+        .btn-mirror{
+            background:#307cb4;
+        }
+        .btn-mirror:hover{
+            background:#469ad4;
+        }
+        .btn-backup{
+            background:#555555;
+        }
+        .btn-backup:hover{
+            background:#666666;
+        }
         a{
             color:#ffc464;
+            text-decoration:none;
         }
-        /* 底部版权页脚 */
+        a:hover{
+            text-decoration: underline;
+        }
+        .download-notice{
+            color:#ffb860;
+            font-size:15px;
+            margin:8px 0;
+        }
+        .tag-recommend{
+            display:inline-block;
+            background:#d49a46;
+            color:#000;
+            font-weight:bold;
+            font-size:13px;
+            padding:2px 8px;
+            border-radius:4px;
+            margin-left:10px;
+        }
+        .tag-spare{
+            display:inline-block;
+            background:#444;
+            color:#ccc;
+            font-size:13px;
+            padding:2px 8px;
+            border-radius:4px;
+            margin-left:10px;
+        }
+        .warning-text{
+            color:#ff9494;
+            font-size:14px;
+        }
+        .suggest-text{
+            color:#a4e29c;
+            font-size:14px;
+        }
+        .os-tutorial{
+            margin:16px 0;
+        }
+        .os-content{
+            display:none;
+            padding:16px;
+            background:#272017;
+            border-radius:8px;
+        }
+        .os-content.active{
+            display:block;
+        }
+        textarea,input[type="text"]{
+            width:100%;
+            background:#1c1813;
+            border:1px solid #594730;
+            color:#e9e2d8;
+            padding:10px;
+            border-radius:6px;
+            margin:8px 0;
+            font-family:monospace;
+        }
+        .tool-btn{
+            padding:8px 20px;
+            background:#604c34;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            margin:4px;
+        }
+        .tool-btn:hover{
+            background:#806442;
+        }
+        .mobile-tip{
+            color:#ff8888;
+            font-weight:bold;
+            margin:8px 0;
+            display:none;
+        }
+        .list-item{
+            padding:10px 12px;
+            border-bottom:1px dashed #443829;
+        }
+        .update-log{
+            background:#231e17;
+            padding:14px;
+            border-radius:8px;
+            margin:10px 0;
+        }
         footer {
             margin-top: 60px;
             padding-top: 24px;
@@ -111,47 +234,402 @@
         .copyright-line {
             margin: 8px 0;
         }
+        .nav-bar{
+            text-align:center;
+            margin-bottom:30px;
+            line-height:2;
+            opacity:0;
+            animation:blockFade 0.6s ease 0.06s forwards;
+        }
+        .nav-bar a{
+            margin:0 10px;
+        }
+
+        .sidebar-nav{
+            position:fixed;
+            top:50%;
+            right:16px;
+            transform:translateY(-50%);
+            background:rgba(16,13,9,0.92);
+            border:1px solid #594730;
+            border-radius:12px;
+            padding:16px 12px;
+            z-index:99;
+        }
+        .sidebar-nav a{
+            display:block;
+            padding:7px 10px;
+            margin:4px 0;
+            border-radius:6px;
+        }
+        .sidebar-nav a.active{
+            background:#503e28;
+            color:#ffdd99;
+        }
+
+        .modal-mask{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.75);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:999;
+        }
+        .modal-box{
+            width:min(90%,520px);
+            background:#16120e;
+            border:1px solid #d49a46;
+            border-radius:14px;
+            padding:26px;
+            box-shadow: 0 0 16px #d4883060;
+        }
+        .modal-box h3{
+            text-align:center;
+            margin-bottom:14px;
+        }
+        .modal-close{
+            display:block;
+            width:100%;
+            margin-top:20px;
+            padding:10px;
+            background:#b47c30;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        }
+        .modal-close:hover{
+            background:#d49a46;
+        }
+        .author-notice{
+            text-align:center;
+            margin-bottom:20px;
+            padding:12px;
+            border:1px solid #4e402c;
+            border-radius:10px;
+            background:rgba(34,28,20,0.6);
+        }
+        @media(max-width:900px){
+            .sidebar-nav{
+                display:none;
+            }
+            .mobile-tip{
+                display:block;
+            }
+            h1{
+                font-size:28px;
+                letter-spacing:2px;
+            }
+            h2{
+                font-size:22px;
+            }
+            .container-box{
+                padding:18px;
+            }
+            .download-btn{
+                width:100%;
+                margin:6px 0;
+            }
+            .nav-bar a{
+                display:inline-block;
+                margin:4px 6px;
+            }
+            body{
+                padding:14px 8px;
+            }
+        }
     </style>
 </head>
 <body>
+    <!--性能内存警告弹窗 默认隐藏，点击下载按钮触发弹出-->
+    <div class="modal-mask" id="noticeModal" style="display:none;">
+        <div class="modal-box">
+            <h3>⚠️ 性能与内存重要提示</h3>
+            <p>本模组整合体量庞大，低配电脑运行极易卡顿、帧率偏低。</p>
+            <div class="config-row" style="margin:16px 0;">
+                <div class="config-item">推荐内存：4GB 及以上</div>
+                <div class="config-item">推荐CPU：四核处理器</div>
+                <div class="config-item">配备独立显卡体验更佳</div>
+            </div>
+            <p>启动游戏时建议分配至少4G内存。</p>
+            <button class="modal-close" id="confirmDownload">确认并开始下载</button>
+        </div>
+    </div>
+
+    <!--悬浮侧边目录-->
+    <div class="sidebar-nav" id="sideNav">
+        <a href="#download" data-target="download">📥模组下载</a>
+        <a href="#tutorial" data-target="tutorial">📖安装教程</a>
+        <a href="#modlist" data-target="modlist">📦模组清单</a>
+        <a href="#oldver" data-target="oldver">⏳往期版本</a>
+        <a href="#sha256" data-target="sha256">🔐哈希校验</a>
+        <a href="#changelog" data-target="changelog">📜更新日志</a>
+    </div>
+
     <h1>大爱仙尊｜无尽不朽模组包</h1>
 
-    <!-- 醒目性能警告 -->
-    <div class="warn-card">
-        <div class="warn-title">⚠️ 性能重要警告</div>
-        <p>本模组整合体量庞大，<strong>低配电脑运行极易卡顿、帧率持续偏低</strong>，请确认设备配置后再下载。</p>
-        <div class="config-row">
-            <div class="config-item">推荐内存：4GB 及以上</div>
-            <div class="config-item">推荐CPU：四核处理器</div>
-            <div class="config-item">配备独立显卡游玩体验更佳</div>
+    <div class="author-notice">
+        <p>✅ Minecraft整合包原作者：脑叶公司白夜尸山</p>
+        <p>🌐 展示网站制作、分发维护：密度对项目</p>
+    </div>
+
+    <div class="nav-bar">
+        <a href="#download">下载区域</a>|
+        <a href="#tutorial">安装教程</a>|
+        <a href="#modlist">模组清单</a>|
+        <a href="#oldver">往期版本</a>|
+        <a href="#sha256">哈希校验工具</a>|
+        <a href="#changelog">更新日志</a>
+    </div>
+
+    <!--下载区域-->
+    <div id="download" class="container-box download-area">
+        <h2>模组下载</h2>
+        <p class="download-notice">💡 优先选择推荐版本；离线包仅作为网络异常时备用方案</p>
+        <p>📊 当前版本Github下载统计：<span id="downloadCount">加载中...</span></p>
+        <p>👁 页面总访问量：<span id="visitCount">统计加载中</span></p>
+
+
+        <div class="download-box-main">
+            <h3>联网版 default.mrpack <span class="tag-recommend">✅官方推荐首选</span></h3>
+            <p class="suggest-text">优势：体积小、下载速度快；后续模组更新一键同步；占用本地存储空间更少！</p>
+            <button class="download-btn" data-link="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E8%81%94%E7%BD%91/default.mrpack">官方源下载</button>
+            <button class="download-btn btn-mirror" data-link="https://mirror.ghproxy.com/https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E8%81%94%E7%BD%91/default.mrpack">国内镜像下载</button>
+        </div>
+
+
+        <div class="download-box-backup">
+            <h3>离线版 default.zip <span class="tag-spare">⚠️仅备用</span></h3>
+            <p class="warning-text">注意：文件体积巨大，下载耗时久！更新需要完整重新下载，仅网络无法访问模组源时使用。</p>
+            <button class="download-btn btn-backup" data-link="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E7%A6%BB%E7%BA%BF/default.zip">官方源下载</button>
+            <button class="download-btn btn-backup" data-link="https://mirror.ghproxy.com/https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E7%A6%BB%E7%BA%BF/default.zip">国内镜像下载</button>
         </div>
     </div>
 
-    <div class="download-area">
-        <h2 class="section-title">模组下载</h2>
-        <p>大爱仙尊·无尽不朽整合包官方文件下载渠道</p>
-        <a href="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E8%81%94%E7%BD%91/default.mrpack" target="_blank" class="download-btn">联网版下载（mrpack）</a>
-        <a href="https://github.com/miduduixiangmu/boundless-immortal-modpack/releases/download/%E7%A6%BB%E7%BA%BF/default.zip" target="_blank" class="download-btn">离线版下载（zip）</a>
-    </div>
-
-    <div>
-        <h2 class="section-title">安装教程</h2>
-        <p>1. 准备对应版本游戏客户端<br>
-        2. 将模组文件放入启动器mod文件夹<br>
-        3. 调整内存分配后启动游戏</p>
-
-        <div class="install-tip">
-            💡 性能小贴士：启动游戏前，请在启动器中合理设置分配内存，内存不足会造成严重卡顿。
+    <!--自动识别系统安装教程-->
+    <div id="tutorial" class="container-box">
+        <h2>自动适配系统 · 安装教程</h2>
+        <p>浏览器已自动识别你的操作系统：<strong id="osText">识别中</strong></p>
+        <div class="os-tutorial">
+            <div class="os-content" id="win">
+                <p>【Windows 安装步骤】</p>
+                <p>1. 优先下载推荐的联网mrpack文件</p>
+                <p>2. HMCL/PCL2：直接导入 .mrpack 文件自动安装；</p>
+                <p>3. 使用离线压缩包：解压至 .minecraft/instances 实例文件夹（不推荐常规使用）</p>
+                <p>4. 启动器分配至少4G内存，启动游戏</p>
+            </div>
+            <div class="os-content" id="mac">
+                <p>【MacOS 安装步骤】</p>
+                <p>1. 优先使用联网版mrpack，推荐HMCL-OSX / PCL2 Mac版本</p>
+                <p>2. 导入mrpack时注意授予启动器磁盘权限</p>
+                <p>3. 内存分配建议 ≥5G，避免系统内存抢占</p>
+                <p>⚠ Mac芯片兼容性提示：部分ARM模组可能存在兼容问题</p>
+            </div>
+            <div class="os-content" id="linux">
+                <p>【Linux 安装步骤】</p>
+                <p>1. 推荐使用HMCL或Prism Launcher + 联网整合包</p>
+                <p>2. 解压离线包注意文件读写权限 chmod 755</p>
+                <p>3. 独立显卡用户确保显卡驱动正常安装</p>
+            </div>
         </div>
     </div>
 
-    <!-- 底部完整作者标注 -->
+    <!--模组列表区域-->
+    <div id="modlist" class="container-box">
+        <h2>模组清单（与Github README同步）</h2>
+        <div class="list-item">等待补充模组列表，你直接在此处新增 <br>
+范例：<br>
+- Forge/Fabric 加载器版本：XXX<br>
+- 核心模组1<br>
+- 核心模组2
+        </div>
+    </div>
+
+    <!--往期版本-->
+    <div id="oldver" class="container-box">
+        <h2>往期历史版本</h2>
+        <div class="list-item">v1.0.0 | 初始版本 <a target="_blank" href="">下载地址（自行填写）</a></div>
+        <div class="list-item">v1.1.0 | 更新内容：XXX <a target="_blank" href="">下载地址（自行填写）</a></div>
+        <div class="list-item">可持续追加更多历史版本</div>
+    </div>
+
+    <!--双哈希校验面板-->
+    <div id="sha256" class="container-box">
+        <h2>SHA256 文件完整性校验工具</h2>
+        <p class="mobile-tip">⚠️ 提示：移动端浏览器文件读取存在限制，校验功能大概率失效，建议电脑操作！</p>
+
+        <h3>① 联网包 default.mrpack 校验</h3>
+        <input type="text" id="hashMrpack" placeholder="mrpack预期SHA256">
+        <input type="file" id="fileMrpack">
+        <br>
+        <button class="tool-btn" onclick="checkMrpack()">开始校验</button>
+        <button class="tool-btn" onclick="copyMrpackResult()">复制结果哈希</button>
+        <p id="resMrpack"></p>
+
+        <h3>② 离线包 default.zip 校验</h3>
+        <input type="text" id="hashZip" placeholder="zip预期SHA256">
+        <input type="file" id="fileZip">
+        <br>
+        <button class="tool-btn" onclick="checkZip()">开始校验</button>
+        <button class="tool-btn" onclick="copyZipResult()">复制结果哈希</button>
+        <p id="resZip"></p>
+    </div>
+
+    <!--更新日志板块 -->
+    <div id="changelog" class="container-box">
+        <h2>更新日志</h2>
+        <div class="update-log">
+            <strong>v1.0.0 正式版</strong>
+            <p>1.整合基础模组内容</p>
+            <p>2.优化部分配置文件</p>
+            <p>3.新增资源包</p>
+        </div>
+        <div class="update-log">
+            <strong>测试版 v0.9</strong>
+            <p>内测版本，不推荐全新用户下载</p>
+        </div>
+    </div>
+
+    <!--底部作者标注 -->
     <footer>
-        <p class="copyright-line">整合包原作者：脑叶公司白夜尸山</p>
-        <p class="copyright-line">原作者B站主页：<a href="https://space.bilibili.com/3546621163866867?spm_id_from=333.1387.fans.user_card.click" target="_blank">https://space.bilibili.com/3546621163866867</a></p>
-        <p class="copyright-line">转载发布：密度对项目</p>
-        <p class="copyright-line">转载者B站主页：<a href="https://space.bilibili.com/1900179300?spm_id_from=333.1007.0.0" target="_blank">https://space.bilibili.com/1900179300</a></p>
+        <p class="copyright-line">Minecraft整合包制作：脑叶公司白夜尸山</p>
+        <p class="copyright-line">原作者B站主页：<a href="https://space.bilibili.com/3546621163866867" target="_blank">https://space.bilibili.com/3546621163866867</a></p>
+        <p class="copyright-line">网站搭建、分发维护：密度对项目</p>
+        <p class="copyright-line">密度对项目B站主页：<a href="https://space.bilibili.com/1900179300" target="_blank">https://space.bilibili.com/1900179300</a></p>
     </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/js-sha256@0.9.0/build/sha256.min.js"></script>
+<script>
+// 哈希常量
+const SHA_MRPACK = "43350f2b014fb26527be9c1b63fffadefe10ec589f6f929942cfcee19c0da78e";
+const SHA_ZIP    = "937c1dda873aed4a8f12cb4035e77431152d3c62e5b70be7a17fc21de9f3b4a8";
+
+let targetDownloadUrl = "";
+const modal = document.getElementById("noticeModal");
+
+// 绑定下载按钮弹窗逻辑
+document.querySelectorAll(".download-btn").forEach(btn=>{
+    btn.addEventListener("click", function(){
+        targetDownloadUrl = this.dataset.link;
+        modal.style.display = "flex";
+    })
+})
+//确认弹窗后跳转下载
+document.getElementById("confirmDownload").addEventListener("click",()=>{
+    modal.style.display = "none";
+    window.open(targetDownloadUrl,"_blank");
+})
+
+window.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById("hashMrpack").value = SHA_MRPACK;
+    document.getElementById("hashZip").value = SHA_ZIP;
+})
+
+function detectOS(){
+    const ua = navigator.userAgent.toLowerCase();
+    let osName, targetId;
+    if(ua.includes("win")){
+        osName = "Windows"; targetId="win";
+    }else if(ua.includes("mac")){
+        osName = "MacOS"; targetId="mac";
+    }else if(ua.includes("linux")){
+        osName = "Linux"; targetId="linux";
+    }else{
+        osName = "未知系统"; targetId="win";
+    }
+    document.getElementById("osText").innerText = osName;
+    document.getElementById(targetId).classList.add("active");
+}
+detectOS();
+
+let lastMrpackHash = "";
+async function checkMrpack(){
+    const file = document.getElementById("fileMrpack").files[0];
+    const expect = document.getElementById("hashMrpack").value.trim();
+    const dom = document.getElementById("resMrpack");
+    if(!file){dom.innerText="请选择文件";dom.style.color="#f88";return;}
+    const buf = await file.arrayBuffer();
+    lastMrpackHash = sha256(new Uint8Array(buf));
+    if(lastMrpackHash === expect){
+        dom.innerText = "✅校验通过\n"+lastMrpackHash;
+        dom.style.color="#8e8";
+    }else{
+        dom.innerText = "❌校验失败\n文件:"+lastMrpackHash+"\n预期:"+expect;
+        dom.style.color="#f88";
+    }
+}
+async function copyMrpackResult(){
+    if(!lastMrpackHash){alert("先执行校验！");return;}
+    await navigator.clipboard.writeText(lastMrpackHash);
+    alert("哈希已复制");
+}
+
+let lastZipHash = "";
+async function checkZip(){
+    const file = document.getElementById("fileZip").files[0];
+    const expect = document.getElementById("hashZip").value.trim();
+    const dom = document.getElementById("resZip");
+    if(!file){dom.innerText="请选择文件";dom.style.color="#f88";return;}
+    const buf = await file.arrayBuffer();
+    lastZipHash = sha256(new Uint8Array(buf));
+    if(lastZipHash === expect){
+        dom.innerText = "✅校验通过\n"+lastZipHash;
+        dom.style.color="#8e8";
+    }else{
+        dom.innerText = "❌校验失败\n文件:"+lastZipHash+"\n预期:"+expect;
+        dom.style.color="#f88";
+    }
+}
+async function copyZipResult(){
+    if(!lastZipHash){alert("先执行校验！");return;}
+    await navigator.clipboard.writeText(lastZipHash);
+    alert("哈希已复制");
+}
+
+async function loadDownloadCount(){
+    try{
+        const res = await fetch("https://api.github.com/repos/miduduixiangmu/boundless-immortal-modpack/releases/latest");
+        const data = await res.json();
+        let total = 0;
+        data.assets.forEach(asset=> total += asset.download_count);
+        document.getElementById("downloadCount").innerText = total;
+    }catch(e){
+        document.getElementById("downloadCount").innerText = "网络受限，暂时无法获取";
+    }
+}
+loadDownloadCount();
+
+const VISIT_API = "https://your-worker-name.xxx.workers.dev";
+async function loadVisitStats(){
+    try{
+        const resp = await fetch(VISIT_API);
+        const num = await resp.text();
+        document.getElementById("visitCount").innerText = num;
+    }catch(err){
+        document.getElementById("visitCount").innerText = "访问统计服务未部署";
+    }
+}
+loadVisitStats();
+
+const sideLinks = document.querySelectorAll(".sidebar-nav a");
+const sections = document.querySelectorAll(".container-box");
+window.addEventListener("scroll",()=>{
+    let current = "";
+    sections.forEach(sec=>{
+        const top = sec.offsetTop;
+        if(window.scrollY >= top - 160){
+            current = sec.getAttribute("id");
+        }
+    })
+    sideLinks.forEach(link=>{
+        link.classList.remove("active");
+        if(link.dataset.target === current){
+            link.classList.add("active");
+        }
+    })
+})
+</script>
 </body>
 </html>
